@@ -276,7 +276,8 @@ Solo cambiarías los textos y las props.
 
 
 # 3. Actividades prácticas
-Actividad 1: Modificar y explicar un estado
+
+# Actividad 1: Modificar y explicar un estado
 Cambia el valor inicial de un estado existente (ej.: loading, animals, typeFilter).
 Observa qué sucede en la interfaz al cargar la aplicación.
 Explica qué estado modificaste, qué cambió visualmente y cómo se relaciona con el renderizado.
@@ -293,5 +294,17 @@ const [loading, setLoading] = useState(true);
 // ahora
 const [loading, setLoading] = useState(false);
 
+# Actividad 2: Agregar un filtro nuevo
+Analiza cómo funcionan los filtros actuales.
+Crea un nuevo filtro (por edad, peso, etc.).
+Agrega un control nuevo en la interfaz.
+Ajusta la lógica de filtrado.
+Explica dónde agregaste el estado, cómo cambia la lógica y cómo afecta la lista.
 
+# explicacion
+
+Agregué el estado weightFilter.
+El usuario puede filtrar animales por peso mínimo.
+La lista ahora se reduce según el valor ingresado.
+La lógica filtra los datos antes del renderizado.
 
