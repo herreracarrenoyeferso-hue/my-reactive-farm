@@ -47,7 +47,7 @@ export default function AnimalForm({
   function handleChange(e) {
     const { name, value } = e.target;
     setValues((prev) => ({ ...prev, [name]: value }));
-    // Limpieza del error del campo editado
+
     if (errors[name]) {
       setErrors((prev) => {
         const clone = { ...prev };
@@ -64,7 +64,6 @@ export default function AnimalForm({
     const nextErrors = validate(values);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
-      // Enfocar el primer error accesible
       const firstKey = Object.keys(nextErrors)[0];
       const el = document.getElementById(`field-${firstKey}`);
       el?.focus();
@@ -83,11 +82,10 @@ export default function AnimalForm({
 
       const result = await onSubmit?.(payload);
       setFormMessage("Animal created successfully 🐄");
-      // Opcional: limpiar el formulario
+
       setValues(initialValues);
       onSuccess?.(result ?? payload);
     } catch (err) {
-      // Errores de red/servidor se muestran vía submitError (prop)
       setFormMessage(null);
     } finally {
       setSubmitting(false);
@@ -100,11 +98,9 @@ export default function AnimalForm({
       onSubmit={handleSubmit}
       className="space-y-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-neutral-800 dark:bg-neutral-900"
     >
-      {/* Resumen de errores de red o éxito local */}
       {submitError && <Alert variant="error">{submitError}</Alert>}
       {formMessage && <Alert variant="success">{formMessage}</Alert>}
 
-      {/* Nombre */}
       <div className="grid gap-1.5">
         <label
           htmlFor="field-name"
@@ -112,6 +108,7 @@ export default function AnimalForm({
         >
           Name <span className="text-red-600">*</span>
         </label>
+
         <input
           id="field-name"
           name="name"
@@ -121,13 +118,18 @@ export default function AnimalForm({
           onChange={handleChange}
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? "error-name" : undefined}
-          className={`w-full rounded-md border px-3 py-2 text-sm outline-none transition placeholder:text-gray-400 dark:bg-neutral-800 dark:text-gray-100 ${
-            errors.name
-              ? "border-red-400 focus:ring-2 focus:ring-red-500"
-              : "border-gray-300 focus:ring-2 focus:ring-green-600 dark:border-neutral-700"
-          }`}
+          className={`w-full rounded-md border px-3 py-2 text-sm outline-none transition placeholder:text-gray-400 dark:bg-neutral-800 dark:text-gray-100 ${errors.name
+            ? "border-red-400 focus:ring-2 focus:ring-red-500"
+            : "border-gray-300 focus:ring-2 focus:ring-green-600 dark:border-neutral-700"
+            }`}
           placeholder="Lola"
+          maxLength={20}
         />
+
+        <p className="text-xs text-gray-500 dark:text-gray-400">
+          {values.name.length}/20 characters
+        </p>
+
         {errors.name && (
           <p
             id="error-name"
@@ -139,7 +141,6 @@ export default function AnimalForm({
         )}
       </div>
 
-      {/* Type */}
       <div className="grid gap-1.5">
         <label
           htmlFor="field-type"
@@ -147,6 +148,7 @@ export default function AnimalForm({
         >
           Type <span className="text-red-600">*</span>
         </label>
+
         <select
           id="field-type"
           name="type"
@@ -155,11 +157,10 @@ export default function AnimalForm({
           onChange={handleChange}
           aria-invalid={Boolean(errors.type)}
           aria-describedby={errors.type ? "error-type" : undefined}
-          className={`w-full rounded-md border px-3 py-2 text-sm outline-none dark:bg-neutral-800 dark:text-gray-100 ${
-            errors.type
-              ? "border-red-400 focus:ring-2 focus:ring-red-500"
-              : "border-gray-300 focus:ring-2 focus:ring-green-600 dark:border-neutral-700"
-          }`}
+          className={`w-full rounded-md border px-3 py-2 text-sm outline-none dark:bg-neutral-800 dark:text-gray-100 ${errors.type
+            ? "border-red-400 focus:ring-2 focus:ring-red-500"
+            : "border-gray-300 focus:ring-2 focus:ring-green-600 dark:border-neutral-700"
+            }`}
         >
           <option value="" disabled>
             Select type…
@@ -170,6 +171,7 @@ export default function AnimalForm({
             </option>
           ))}
         </select>
+
         {errors.type && (
           <p
             id="error-type"
@@ -181,7 +183,6 @@ export default function AnimalForm({
         )}
       </div>
 
-      {/* Age */}
       <div className="grid gap-1.5">
         <label
           htmlFor="field-age"
@@ -189,6 +190,7 @@ export default function AnimalForm({
         >
           Age (years) <span className="text-red-600">*</span>
         </label>
+
         <input
           id="field-age"
           name="age"
@@ -200,13 +202,13 @@ export default function AnimalForm({
           onChange={handleChange}
           aria-invalid={Boolean(errors.age)}
           aria-describedby={errors.age ? "error-age" : undefined}
-          className={`w-full rounded-md border px-3 py-2 text-sm outline-none dark:bg-neutral-800 dark:text-gray-100 ${
-            errors.age
-              ? "border-red-400 focus:ring-2 focus:ring-red-500"
-              : "border-gray-300 focus:ring-2 focus:ring-green-600 dark:border-neutral-700"
-          }`}
+          className={`w-full rounded-md border px-3 py-2 text-sm outline-none dark:bg-neutral-800 dark:text-gray-100 ${errors.age
+            ? "border-red-400 focus:ring-2 focus:ring-red-500"
+            : "border-gray-300 focus:ring-2 focus:ring-green-600 dark:border-neutral-700"
+            }`}
           placeholder="3"
         />
+
         {errors.age && (
           <p
             id="error-age"
@@ -218,7 +220,6 @@ export default function AnimalForm({
         )}
       </div>
 
-      {/* Weight */}
       <div className="grid gap-1.5">
         <label
           htmlFor="field-weight"
@@ -226,6 +227,7 @@ export default function AnimalForm({
         >
           Weight (kg) <span className="text-red-600">*</span>
         </label>
+
         <input
           id="field-weight"
           name="weight"
@@ -237,13 +239,13 @@ export default function AnimalForm({
           onChange={handleChange}
           aria-invalid={Boolean(errors.weight)}
           aria-describedby={errors.weight ? "error-weight" : undefined}
-          className={`w-full rounded-md border px-3 py-2 text-sm outline-none dark:bg-neutral-800 dark:text-gray-100 ${
-            errors.weight
-              ? "border-red-400 focus:ring-2 focus:ring-red-500"
-              : "border-gray-300 focus:ring-2 focus:ring-green-600 dark:border-neutral-700"
-          }`}
+          className={`w-full rounded-md border px-3 py-2 text-sm outline-none dark:bg-neutral-800 dark:text-gray-100 ${errors.weight
+            ? "border-red-400 focus:ring-2 focus:ring-red-500"
+            : "border-gray-300 focus:ring-2 focus:ring-green-600 dark:border-neutral-700"
+            }`}
           placeholder="250"
         />
+
         {errors.weight && (
           <p
             id="error-weight"
@@ -255,7 +257,6 @@ export default function AnimalForm({
         )}
       </div>
 
-      {/* Status */}
       <div className="grid gap-1.5">
         <label
           htmlFor="field-status"
@@ -263,6 +264,7 @@ export default function AnimalForm({
         >
           Status <span className="text-red-600">*</span>
         </label>
+
         <select
           id="field-status"
           name="status"
@@ -271,11 +273,10 @@ export default function AnimalForm({
           onChange={handleChange}
           aria-invalid={Boolean(errors.status)}
           aria-describedby={errors.status ? "error-status" : undefined}
-          className={`w-full rounded-md border px-3 py-2 text-sm outline-none dark:bg-neutral-800 dark:text-gray-100 ${
-            errors.status
-              ? "border-red-400 focus:ring-2 focus:ring-red-500"
-              : "border-gray-300 focus:ring-2 focus:ring-green-600 dark:border-neutral-700"
-          }`}
+          className={`w-full rounded-md border px-3 py-2 text-sm outline-none dark:bg-neutral-800 dark:text-gray-100 ${errors.status
+            ? "border-red-400 focus:ring-2 focus:ring-red-500"
+            : "border-gray-300 focus:ring-2 focus:ring-green-600 dark:border-neutral-700"
+            }`}
         >
           <option value="" disabled>
             Select status…
@@ -286,6 +287,7 @@ export default function AnimalForm({
             </option>
           ))}
         </select>
+
         {errors.status && (
           <p
             id="error-status"
@@ -297,7 +299,20 @@ export default function AnimalForm({
         )}
       </div>
 
-      {/* Actions */}
+      <div className="mt-6 rounded-lg border p-4 dark:border-neutral-700 dark:bg-neutral-800 bg-gray-50">
+        <h3 className="text-sm font-semibold mb-2 text-gray-700 dark:text-gray-200">
+          Preview del animal 🐾
+        </h3>
+
+        <ul className="text-sm text-gray-800 dark:text-gray-300 space-y-1">
+          <li><strong>Name:</strong> {values.name || "—"}</li>
+          <li><strong>Type:</strong> {values.type || "—"}</li>
+          <li><strong>Age:</strong> {values.age || "—"}</li>
+          <li><strong>Weight:</strong> {values.weight || "—"}</li>
+          <li><strong>Status:</strong> {values.status || "—"}</li>
+        </ul>
+      </div>
+
       <div className="flex items-center justify-end gap-3 pt-2">
         <button
           type="button"
