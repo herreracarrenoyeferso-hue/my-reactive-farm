@@ -12,12 +12,13 @@ const STATUSES = ["all", "healthy", "review", "sick"];
 
 export default function Farm() {
   const [animals, setAnimals] = useState([]);
-  const [loading, setLoading] = useState(false  );
+  const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState(null);
 
   // Filtros UI
   const [typeFilter, setTypeFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [weightFilter, setWeightFilter] = useState("");
   const [query, setQuery] = useState("");
 
   // Error de envío desde el formulario (red / servidor)
@@ -70,9 +71,20 @@ export default function Farm() {
         a.type?.toLowerCase().includes(q) ||
         String(a.weight).includes(q) ||
         String(a.age).includes(q);
-      return byType && byStatus && byQuery;
+
+      const byWeight =
+        weightFilter === "" || a.weight >= Number(weightFilter);
+
+      return byType && byStatus && byQuery && byWeight;
+
     });
-  }, [animals, typeFilter, statusFilter, query]);
+  }, [animals, typeFilter, statusFilter, query, weightFilter]);
+  <input
+    type="number"
+    placeholder="Filtrar por peso"
+    value={weightFilter}
+    onChange={(e) => setWeightFilter(e.target.value)}
+  />
 
   return (
     <Layout title="My Reactive Farm 🐄🌾">
