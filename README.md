@@ -275,3 +275,23 @@ Solo cambiarías los textos y las props.
 6. **Formularios controlados** — Manejo de inputs y validaciones.
 7. **Manejo de estados UI** (loading, error, empty) — En cualquier aplicación.
 
+
+# 3. Actividades prácticas
+Actividad 1: Modificar y explicar un estado
+Cambia el valor inicial de un estado existente (ej.: loading, animals, typeFilter).
+Observa qué sucede en la interfaz al cargar la aplicación.
+Explica qué estado modificaste, qué cambió visualmente y cómo se relaciona con el renderizado.
+
+# explicaion  
+
+Antes: loading = true hace que el componente renderice la UI de carga (spinner o texto “Cargando…”). React muestra ese bloque hasta que la petición termina ysetLoading(false) se llama.
+
+Ahora: loading = false desde inicio provoca que el componente no muestre el spinner y pase directamente a evaluar error, animals.length, o renderizar la lista. Visualmente verás la lista (o el estado vacío/error) sin la pantalla de carga.
+
+// antes
+const [loading, setLoading] = useState(true);
+
+// ahora
+const [loading, setLoading] = useState(false);
+
+
